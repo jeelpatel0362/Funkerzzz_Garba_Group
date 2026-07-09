@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Shared Bottom Navigation Bar — included in every Activity layout via <include>.
+
+    Design: SmoothBottomBar (AlwaysVisibleSmoothBottomBar subclass).
+    - 4 equal-width tabs: Home, Students, Batches, Scan
+    - Text labels ALWAYS visible (icon + label at all times via AlwaysVisibleSmoothBottomBar)
+    - Animated pill indicator slides to the active tab (~200ms)
+
+    COLORS (match existing app theme):
+      backgroundColor : #E0060B21  (dark-navy glassmorphic — same as bg_bottom_nav.xml)
+      indicatorColor  : #25FF2A6D  (semi-transparent pink pill — same as bg_nav_active_item.xml)
+      iconTint        : #80FFFFFF  (inactive — 50% white)
+      iconTintActive  : #FF2A6D   (active — brand pink)
+      textColor       : #CCFFFFFF (slightly visible for all tabs; alpha forced to 255 by subclass)
+-->
+<com.example.funkerzzzgarbagroup.AlwaysVisibleSmoothBottomBar
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/bottomNavigation"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="56dp"
+    app:menu="@menu/bottom_nav_menu"
+    app:backgroundColor="#E0060B21"
+    app:indicatorColor="#25FF2A6D"
+    app:indicatorRadius="12dp"
+    app:cornerRadius="16dp"
+    app:corners="top_left|top_right"
+    app:sideMargins="6dp"
+    app:itemPadding="10dp"
+    app:textColor="#CCFFFFFF"
+    app:textSize="10sp"
+    app:iconSize="20dp"
+    app:iconTint="#80FFFFFF"
+    app:iconTintActive="#FF2A6D"
+    app:activeItem="0"
+    app:duration="200" />

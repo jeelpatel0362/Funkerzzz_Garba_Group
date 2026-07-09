@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Base application theme. -->
+    <style name="Base.Theme.FunkerzzzGarbaGroup" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="android:windowActivityTransitions">true</item>
+        <item name="android:windowBackground">#1F1C36</item>
+    </style>
+
+    <style name="Theme.FunkerzzzGarbaGroup" parent="Base.Theme.FunkerzzzGarbaGroup">
+        <item name="android:windowAnimationStyle">@style/TabAnimation</item>
+    </style>
+
+    <style name="TabAnimation" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/tab_fade_in</item>
+        <item name="android:activityOpenExitAnimation">@anim/tab_fade_out</item>
+        <item name="android:activityCloseEnterAnimation">@anim/tab_fade_in</item>
+        <item name="android:activityCloseExitAnimation">@anim/tab_fade_out</item>
+    </style>
+
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <!--  Reusable TextInputLayout style — outlined, glass-look, dark bg   -->
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <style name="GarbaTextInputLayout" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="hintTextColor">@color/white</item>
+        <item name="android:textColorHint">#80FFFFFF</item>
+        <item name="boxStrokeColor">#30FFFFFF</item>
+        <item name="boxBackgroundColor">#10FFFFFF</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/_8sdp</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/_8sdp</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/_8sdp</item>
+        <item name="boxCornerRadiusTopStart">@dimen/_8sdp</item>
+        <item name="startIconTint">#80FFFFFF</item>
+        <item name="endIconTint">#80FFFFFF</item>
+    </style>
+
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <!--  Section Header style                                             -->
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <style name="GarbaSectionLabel">
+        <item name="android:textColor">#B3FFFFFF</item>
+        <item name="android:fontFamily">@font/rethinksans_bold</item>
+        <item name="android:letterSpacing">0.04</item>
+    </style>
+
+    <!-- Dialog Window Animations -->
+    <style name="DialogAnimationFadeScale">
+        <item name="android:windowEnterAnimation">@anim/dialog_enter</item>
+        <item name="android:windowExitAnimation">@anim/dialog_exit</item>
+    </style>
+
+    <!-- MaterialDatePicker Theme Overlay -->
+    <style name="ThemeOverlay.Garba.DatePicker" parent="ThemeOverlay.Material3.MaterialCalendar">
+        <item name="colorPrimary">#FF2A6D</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSurface">#2D2A45</item>
+        <item name="colorOnSurface">#FFFFFF</item>
+        <item name="colorSurfaceVariant">#1F1C36</item>
+        <item name="colorOnSurfaceVariant">#B3FFFFFF</item>
+        <item name="colorSecondaryContainer">#FF2A6D</item>
+        <item name="colorOnSecondaryContainer">#FFFFFF</item>
+        <item name="colorOutline">#30FFFFFF</item>
+    </style>
+
+    <!-- MaterialTimePicker Theme Overlay -->
+    <style name="ThemeOverlay.Garba.TimePicker" parent="ThemeOverlay.Material3.MaterialTimePicker">
+        <item name="colorPrimary">#FF2A6D</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSurface">#2D2A45</item>
+        <item name="colorOnSurface">#FFFFFF</item>
+        <item name="colorSurfaceVariant">#1F1C36</item>
+        <item name="colorOnSurfaceVariant">#B3FFFFFF</item>
+        <item name="colorSecondaryContainer">#FF2A6D</item>
+        <item name="colorOnSecondaryContainer">#FFFFFF</item>
+        <item name="colorOutline">#30FFFFFF</item>
+    </style>
+
+</resources>

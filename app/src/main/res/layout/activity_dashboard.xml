@@ -1,0 +1,458 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DrawerLayout must be the ROOT so the nav drawer can slide over the full screen -->
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/drawerLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".DashboardActivity">
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!--  Main Content (the id="main" used by BaseActivity insets)  -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/app_bg">
+
+        <!-- Common Toolbar -->
+        <include
+            android:id="@+id/toolbarLayout"
+            layout="@layout/common_toolbar"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_42sdp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Shared Bottom Navigation Bar -->
+        <include
+            android:id="@+id/bottomNavigation"
+            layout="@layout/nav_bottom_bar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Scrollable content area with sticky header behavior -->
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/swipeRefreshLayout"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintTop_toBottomOf="@id/toolbarLayout"
+            app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <androidx.coordinatorlayout.widget.CoordinatorLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <com.google.android.material.appbar.AppBarLayout
+                    android:id="@+id/appBarLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent"
+                    app:elevation="0dp">
+
+                    <!-- ═══════════════════════════════════════════════ -->
+                    <!-- SECTION 1: Welcome Hero Banner (Scrollable)    -->
+                    <!-- ═══════════════════════════════════════════════ -->
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/welcomeCard"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_4sdp"
+                        android:paddingHorizontal="@dimen/_14sdp"
+                        android:paddingVertical="@dimen/_2sdp"
+                        app:layout_scrollFlags="scroll|enterAlwaysCollapsed">
+
+                        <!-- Left Content -->
+                        <LinearLayout
+                            android:id="@+id/welcomeTextContainer"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_marginStart="@dimen/_10sdp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintEnd_toStartOf="@id/imgWelcomeHero"
+                            android:layout_marginEnd="@dimen/_10sdp">
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Welcome,"
+                                android:textColor="#B3FFFFFF"
+                                android:textSize="@dimen/_10ssp"
+                                android:fontFamily="@font/rethinksans_medium"
+                                android:letterSpacing="0.02" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Garba Family!"
+                                android:textColor="#FFD54F"
+                                android:textSize="@dimen/_14ssp"
+                                android:fontFamily="@font/rethinksans_bold"
+                                android:lineSpacingExtra="@dimen/_2sdp" />
+
+                            <!-- Decorative divider with ornament -->
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical"
+                                android:layout_marginTop="@dimen/_4sdp"
+                                android:layout_marginBottom="@dimen/_4sdp">
+
+                                <View
+                                    android:layout_width="@dimen/_40sdp"
+                                    android:layout_height="1dp"
+                                    android:background="#50FFD54F" />
+
+                                <androidx.appcompat.widget.AppCompatImageView
+                                    android:layout_width="@dimen/_14sdp"
+                                    android:layout_height="@dimen/_14sdp"
+                                    android:src="@drawable/ic_ornament"
+                                    android:layout_marginHorizontal="@dimen/_4sdp" />
+
+                                <View
+                                    android:layout_width="@dimen/_40sdp"
+                                    android:layout_height="1dp"
+                                    android:background="#50FFD54F" />
+
+                            </LinearLayout>
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Learn. Dance. Celebrate Garba."
+                                android:textColor="#99FFFFFF"
+                                android:textSize="@dimen/_6ssp"
+                                android:fontFamily="@font/rethinksans_regular"
+                                android:letterSpacing="0.04" />
+
+                        </LinearLayout>
+
+                        <!-- Hero Image on the Right -->
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/imgWelcomeHero"
+                            android:layout_width="@dimen/_90sdp"
+                            android:layout_height="@dimen/_90sdp"
+                            android:src="@drawable/app_logo_2"
+                            android:adjustViewBounds="true"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <!-- ═══════════════════════════════════════════════ -->
+                    <!-- SECTION 2: Stats Overview - 2 Cards Row (Pinned)-->
+                    <!-- ═══════════════════════════════════════════════ -->
+                    <LinearLayout
+                        android:id="@+id/chipContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="@dimen/_14sdp"
+                        android:layout_marginBottom="@dimen/_12sdp">
+
+                        <!-- Left Card: Total Students -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/cardTotalStudents"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/_5sdp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_glass_card_pink_border"
+                            android:paddingHorizontal="@dimen/_9sdp"
+                            android:paddingVertical="@dimen/_6sdp"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <FrameLayout
+                                android:id="@+id/iconContainerStudents"
+                                android:layout_width="@dimen/_28sdp"
+                                android:layout_height="@dimen/_28sdp"
+                                android:background="@drawable/bg_circle"
+                                android:backgroundTint="#FF2A6D"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent">
+
+                                <androidx.appcompat.widget.AppCompatImageView
+                                    android:id="@+id/iconTotalStudents"
+                                    android:layout_width="@dimen/_14sdp"
+                                    android:layout_height="@dimen/_14sdp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_students"
+                                    app:tint="@color/white" />
+                            </FrameLayout>
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/lblTotalStudents"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Total Students"
+                                android:textColor="#99FFFFFF"
+                                android:textSize="@dimen/_7ssp"
+                                android:fontFamily="@font/rethinksans_medium"
+                                android:layout_marginStart="@dimen/_8sdp"
+                                app:layout_constraintStart_toEndOf="@id/iconContainerStudents"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/valTotalStudents"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="128"
+                                android:textColor="@android:color/white"
+                                android:textSize="@dimen/_14ssp"
+                                android:fontFamily="@font/rethinksans_bold"
+                                android:layout_marginStart="@dimen/_8sdp"
+                                app:layout_constraintStart_toEndOf="@id/iconContainerStudents"
+                                app:layout_constraintTop_toBottomOf="@id/lblTotalStudents" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/subTotalStudents"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Registered"
+                                android:textColor="#FF2A6D"
+                                android:textSize="@dimen/_6ssp"
+                                android:fontFamily="@font/rethinksans_semibold"
+                                android:layout_marginStart="@dimen/_8sdp"
+                                app:layout_constraintStart_toEndOf="@id/iconContainerStudents"
+                                app:layout_constraintTop_toBottomOf="@id/valTotalStudents"
+                                app:layout_constraintBottom_toBottomOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <!-- Right Card: Total Batches -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/cardActiveBatches"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_glass_card_blue_border"
+                            android:paddingHorizontal="@dimen/_9sdp"
+                            android:paddingVertical="@dimen/_6sdp"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <FrameLayout
+                                android:id="@+id/iconContainerBatches"
+                                android:layout_width="@dimen/_28sdp"
+                                android:layout_height="@dimen/_28sdp"
+                                android:background="@drawable/bg_circle"
+                                android:backgroundTint="#00B0FF"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent">
+
+                                <androidx.appcompat.widget.AppCompatImageView
+                                    android:id="@+id/iconActiveBatches"
+                                    android:layout_width="@dimen/_14sdp"
+                                    android:layout_height="@dimen/_14sdp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_calendar"
+                                    app:tint="@color/white" />
+                            </FrameLayout>
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/lblTotalBatches"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Total Batches"
+                                android:textColor="#99FFFFFF"
+                                android:textSize="@dimen/_7ssp"
+                                android:fontFamily="@font/rethinksans_medium"
+                                android:layout_marginStart="@dimen/_8sdp"
+                                app:layout_constraintStart_toEndOf="@id/iconContainerBatches"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/valBatches"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="6"
+                                android:textColor="@color/white"
+                                android:textSize="@dimen/_14ssp"
+                                android:fontFamily="@font/rethinksans_bold"
+                                android:layout_marginStart="@dimen/_8sdp"
+                                app:layout_constraintStart_toEndOf="@id/iconContainerBatches"
+                                app:layout_constraintTop_toBottomOf="@id/lblTotalBatches" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/subActiveStudents"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Active Batches"
+                                android:textColor="#00B0FF"
+                                android:textSize="@dimen/_6ssp"
+                                android:fontFamily="@font/rethinksans_semibold"
+                                android:layout_marginStart="@dimen/_8sdp"
+                                app:layout_constraintStart_toEndOf="@id/iconContainerBatches"
+                                app:layout_constraintTop_toBottomOf="@id/valBatches"
+                                app:layout_constraintBottom_toBottomOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    </LinearLayout>
+
+                    <!-- Sticky Header (Batch Times) (Pinned) -->
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/llBatchTimeText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_2sdp"
+                        android:paddingHorizontal="@dimen/_14sdp"
+                        android:layout_marginBottom="@dimen/_8sdp">
+
+                        <!-- Yellow clock icon -->
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/imgClockTitle"
+                            android:layout_width="@dimen/_14sdp"
+                            android:layout_height="@dimen/_14sdp"
+                            android:src="@drawable/ic_activity"
+                            app:tint="#FFD54F"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintBottom_toBottomOf="parent" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Batch Times"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/_10ssp"
+                            android:fontFamily="@font/rethinksans_bold"
+                            android:layout_marginStart="@dimen/_6sdp"
+                            app:layout_constraintStart_toEndOf="@id/imgClockTitle"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintBottom_toBottomOf="parent" />
+
+                        <!-- View All Link with yellow chevron -->
+                        <LinearLayout
+                            android:id="@+id/btnViewAll"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:clickable="true"
+                            android:focusable="true"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintBottom_toBottomOf="parent">
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="View All"
+                                android:textColor="#FFD54F"
+                                android:textSize="@dimen/_8ssp"
+                                android:fontFamily="@font/rethinksans_semibold" />
+
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:layout_width="@dimen/_8sdp"
+                                android:layout_height="@dimen/_8sdp"
+                                android:src="@drawable/ic_chevron_right"
+                                app:tint="#FFD54F"
+                                android:layout_marginStart="@dimen/_2sdp" />
+                        </LinearLayout>
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                </com.google.android.material.appbar.AppBarLayout>
+
+                <!-- ═══════════════════════════════════════════════ -->
+                <!-- SECTION 4: Batch Cards List                    -->
+                <!-- ═══════════════════════════════════════════════ -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvBatchTimes"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:paddingHorizontal="@dimen/_14sdp"
+                    android:clipToPadding="false"
+                    android:paddingBottom="@dimen/_40sdp"
+                    android:layout_marginBottom="@dimen/_2sdp"
+                    android:scrollbars="none"
+                    app:layout_behavior="@string/appbar_scrolling_view_behavior"
+                    tools:listitem="@layout/item_batch_row" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvNoBatches"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|center_horizontal"
+                    android:gravity="center"
+                    android:paddingTop="@dimen/_16sdp"
+                    android:paddingBottom="@dimen/_16sdp"
+                    android:text="No Batches Available"
+                    android:textColor="#A0FFFFFF"
+                    android:textSize="@dimen/_12ssp"
+                    android:fontFamily="@font/rethinksans_medium"
+                    android:visibility="gone"
+                    app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+
+            </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+        <!-- Floating Action Pill Button - Constrained above bottomNavigation -->
+        <LinearLayout
+            android:id="@+id/btnFloatingAdd"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_32sdp"
+            android:background="@drawable/bg_action_button"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:elevation="@dimen/_6sdp"
+            android:outlineProvider="background"
+            android:paddingHorizontal="@dimen/_12sdp"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_10sdp"
+            app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:layout_width="@dimen/_12sdp"
+                android:layout_height="@dimen/_12sdp"
+                android:src="@drawable/ic_person_add"
+                app:tint="@color/white"
+                android:layout_marginEnd="@dimen/_4sdp" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Add Student"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_8ssp"
+                android:fontFamily="@font/rethinksans_bold" />
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!--  Navigation Drawer Panel (slides from left)                -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <include
+        android:id="@+id/navDrawerPanel"
+        layout="@layout/nav_drawer"
+        android:layout_width="@dimen/_240sdp"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:fitsSystemWindows="true" />
+
+</androidx.drawerlayout.widget.DrawerLayout>

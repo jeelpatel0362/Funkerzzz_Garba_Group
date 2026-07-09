@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/_36sdp"
+    android:clickable="true"
+    android:focusable="true">
+
+    <!-- Highlight circle for Selected Date -->
+    <View
+        android:id="@+id/imgSelectedBg"
+        android:layout_width="@dimen/_28sdp"
+        android:layout_height="@dimen/_28sdp"
+        android:layout_gravity="center"
+        android:background="@drawable/selected_day_bg"
+        android:visibility="invisible" />
+
+    <!-- Highlight ring for Today's Date -->
+    <View
+        android:id="@+id/imgTodayBg"
+        android:layout_width="@dimen/_28sdp"
+        android:layout_height="@dimen/_28sdp"
+        android:layout_gravity="center"
+        android:background="@drawable/today_day_bg"
+        android:visibility="invisible" />
+
+    <!-- Day text -->
+    <TextView
+        android:id="@+id/txtDay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:fontFamily="@font/rethinksans_medium"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_12ssp"
+        tools:text="28" />
+
+</FrameLayout>

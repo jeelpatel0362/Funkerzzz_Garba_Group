@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="@dimen/_16sdp"
+    app:cardBackgroundColor="#2D2A45"
+    app:strokeColor="#15FFFFFF"
+    app:strokeWidth="1dp"
+    app:cardElevation="@dimen/_8sdp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/_14sdp">
+
+        <!-- Scrollable Content Area -->
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/dialogContentScrollView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constrainedHeight="true"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/buttonsContainer"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:fillViewport="true"
+            android:overScrollMode="never">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal">
+
+                <!-- Green Success Checkmark Icon in a subtle circle -->
+                <FrameLayout
+                    android:id="@+id/dialogIconContainer"
+                    android:layout_width="@dimen/_40sdp"
+                    android:layout_height="@dimen/_40sdp"
+                    android:background="@drawable/bg_circle_translucent_green"
+                    android:layout_marginBottom="@dimen/_8sdp">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/dialogIcon"
+                        android:layout_width="@dimen/_20sdp"
+                        android:layout_height="@dimen/_20sdp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_check"
+                        app:tint="#4CD964" />
+                </FrameLayout>
+
+                <!-- Dialog Title -->
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/dialogTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Student Registered"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_13ssp"
+                    android:fontFamily="@font/rethinksans_bold"
+                    android:textAlignment="center" />
+
+                <!-- Success Message -->
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/dialogMessage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:text="Student has been added successfully."
+                    android:textColor="#B3FFFFFF"
+                    android:textSize="@dimen/_10ssp"
+                    android:fontFamily="@font/rethinksans_medium"
+                    android:textAlignment="center" />
+
+                <!-- Student Info Card -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:padding="@dimen/_8sdp"
+                    android:background="@drawable/bg_card_details_dark"
+                    android:gravity="center_horizontal">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtSuccessName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="John Doe"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/_11ssp"
+                        android:fontFamily="@font/rethinksans_bold"
+                        android:textAlignment="center" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtSuccessId"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_2sdp"
+                        android:text="SR-20260701-4927"
+                        android:textColor="#80FFFFFF"
+                        android:textSize="@dimen/_9ssp"
+                        android:fontFamily="@font/rethinksans_medium"
+                        android:textAlignment="center" />
+
+                    <!-- QR Code View -->
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/imgSuccessQrCode"
+                        android:layout_width="@dimen/_80sdp"
+                        android:layout_height="@dimen/_80sdp"
+                        android:layout_marginTop="@dimen/_6sdp"
+                        android:scaleType="fitCenter"
+                        android:visibility="visible" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- Button Actions -->
+        <LinearLayout
+            android:id="@+id/buttonsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:gravity="center"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/dialogContentScrollView"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <!-- Primary Action: Share Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnShare"
+                style="@style/Widget.Material3.Button"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_32sdp"
+                android:text="Share Student ID"
+                app:backgroundTint="#FF2A6D"
+                android:textColor="@color/white"
+                app:cornerRadius="@dimen/_8sdp"
+                android:fontFamily="@font/rethinksans_bold"
+                android:textSize="@dimen/_10ssp"
+                app:icon="@drawable/ic_share"
+                app:iconTint="@color/white"
+                app:iconGravity="textStart" />
+
+            <!-- Secondary: Done Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDone"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_32sdp"
+                android:layout_marginTop="@dimen/_6sdp"
+                android:text="Done"
+                android:textColor="@color/white"
+                app:strokeColor="#40FFFFFF"
+                app:cornerRadius="@dimen/_8sdp"
+                android:fontFamily="@font/rethinksans_medium"
+                android:textSize="@dimen/_10ssp" />
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

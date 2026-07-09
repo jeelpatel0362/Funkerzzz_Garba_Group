@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Bottom Navigation Menu for SmoothBottomBar.
+    Item order matches TabIndex constants: HOME=0, STUDENTS=1, BATCHES=2, SCAN=3
+    The SmoothBottomBar uses zero-based position index for callbacks.
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_home"
+        android:title="Home"
+        android:icon="@drawable/ic_home" />
+
+    <item
+        android:id="@+id/nav_students"
+        android:title="Students"
+        android:icon="@drawable/ic_students" />
+
+    <item
+        android:id="@+id/nav_batches"
+        android:title="Batches"
+        android:icon="@drawable/ic_batches" />
+
+    <item
+        android:id="@+id/nav_scan"
+        android:title="Scan"
+        android:icon="@drawable/ic_scan" />
+
+</menu>

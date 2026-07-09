@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F0C20">
+
+    <!-- Common Toolbar -->
+    <include
+        android:id="@+id/toolbarLayout"
+        layout="@layout/common_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_42sdp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- DecoratedBarcodeView for Scanner -->
+    <com.journeyapps.barcodescanner.DecoratedBarcodeView
+        android:id="@+id/barcodeScannerView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/toolbarLayout"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Details Overlay Container -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/detailsOverlayContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/app_bg"
+        android:visibility="gone"
+        tools:visibility="visible"
+        app:layout_constraintTop_toBottomOf="@id/toolbarLayout"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Scrollable Content for Details Card -->
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/detailsScrollView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:fillViewport="true"
+            android:scrollbars="none"
+            android:overScrollMode="never"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/layoutActionButtons"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="@dimen/_16sdp"
+                android:paddingTop="@dimen/_6sdp"
+                android:paddingBottom="@dimen/_16sdp">
+
+                <!-- Student Detail Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardStudentDetails"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="@dimen/_16sdp"
+                    app:cardElevation="@dimen/_8sdp"
+                    app:cardBackgroundColor="#1A1829"
+                    app:strokeColor="#30FFFFFF"
+                    app:strokeWidth="1dp"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/_16sdp">
+
+                        <!-- Profile Photo + Name + SR Number (Header) -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <!-- Profile Photo Container -->
+                            <com.google.android.material.card.MaterialCardView
+                                android:id="@+id/cardPhoto"
+                                android:layout_width="@dimen/_100sdp"
+                                android:layout_height="@dimen/_100sdp"
+                                app:cardCornerRadius="@dimen/_55sdp"
+                                app:cardBackgroundColor="#2D2A45"
+                                app:strokeColor="#50FF2A6D"
+                                app:strokeWidth="1.5dp"
+                                android:clipToOutline="true"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent">
+
+                                <androidx.appcompat.widget.AppCompatImageView
+                                    android:id="@+id/imgStudentPhoto"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:scaleType="centerCrop"
+                                    android:src="@drawable/ic_profile"
+                                    app:tint="#80FFFFFF" />
+                            </com.google.android.material.card.MaterialCardView>
+
+                            <!-- Name of Student -->
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/txtFullName"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/_8sdp"
+                                android:textColor="@color/white"
+                                android:textSize="@dimen/_16ssp"
+                                android:fontFamily="@font/rethinksans_bold"
+                                android:gravity="center"
+                                android:ellipsize="end"
+                                android:maxLines="2"
+                                app:layout_constraintTop_toBottomOf="@id/cardPhoto"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent" />
+
+                            <!-- SR Number Badge -->
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/txtSrNumber"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/_3sdp"
+                                android:textColor="#FF2A6D"
+                                android:textSize="@dimen/_11ssp"
+                                android:fontFamily="@font/rethinksans_medium"
+                                app:layout_constraintTop_toBottomOf="@id/txtFullName"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <!-- Divider Line -->
+                        <View
+                            android:id="@+id/cardDivider"
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="#20FFFFFF"
+                            android:layout_marginTop="@dimen/_16sdp"
+                            android:layout_marginBottom="@dimen/_12sdp" />
+
+                        <!-- Info Rows -->
+
+                        <!-- Mobile Row -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginBottom="@dimen/_8sdp">
+
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:layout_width="@dimen/_16sdp"
+                                android:layout_height="@dimen/_16sdp"
+                                android:src="@drawable/ic_phone_vector"
+                                app:tint="#FF2A6D"
+                                android:layout_marginEnd="@dimen/_10sdp" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="@dimen/_80sdp"
+                                android:layout_height="wrap_content"
+                                android:text="Mobile :"
+                                android:textColor="#80FFFFFF"
+                                android:textSize="@dimen/_11ssp"
+                                android:fontFamily="@font/rethinksans_regular" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/txtMobileNumber"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:textColor="@color/white"
+                                android:textSize="@dimen/_12ssp"
+                                android:fontFamily="@font/rethinksans_medium"
+                                android:ellipsize="end"
+                                android:maxLines="1" />
+                        </LinearLayout>
+
+                        <!-- Batch Row -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginBottom="@dimen/_8sdp">
+
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:layout_width="@dimen/_16sdp"
+                                android:layout_height="@dimen/_16sdp"
+                                android:src="@drawable/ic_batches"
+                                app:tint="#FF2A6D"
+                                android:layout_marginEnd="@dimen/_10sdp" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="@dimen/_80sdp"
+                                android:layout_height="wrap_content"
+                                android:text="Batch :"
+                                android:textColor="#80FFFFFF"
+                                android:textSize="@dimen/_11ssp"
+                                android:fontFamily="@font/rethinksans_regular" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/txtBatchName"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:textColor="@color/white"
+                                android:textSize="@dimen/_12ssp"
+                                android:fontFamily="@font/rethinksans_medium"
+                                android:ellipsize="end"
+                                android:maxLines="1" />
+                        </LinearLayout>
+
+                        <!-- Time Row -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginBottom="@dimen/_8sdp">
+
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:layout_width="@dimen/_16sdp"
+                                android:layout_height="@dimen/_16sdp"
+                                android:src="@drawable/ic_clock"
+                                app:tint="#FF2A6D"
+                                android:layout_marginEnd="@dimen/_10sdp" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="@dimen/_80sdp"
+                                android:layout_height="wrap_content"
+                                android:text="Time :"
+                                android:textColor="#80FFFFFF"
+                                android:textSize="@dimen/_11ssp"
+                                android:fontFamily="@font/rethinksans_regular" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/txtBatchTime"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:textColor="@color/white"
+                                android:textSize="@dimen/_12ssp"
+                                android:fontFamily="@font/rethinksans_medium"
+                                android:ellipsize="end"
+                                android:maxLines="1" />
+                        </LinearLayout>
+
+                        <!-- Gender Row -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginBottom="@dimen/_8sdp">
+
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:layout_width="@dimen/_16sdp"
+                                android:layout_height="@dimen/_16sdp"
+                                android:src="@drawable/ic_profile"
+                                app:tint="#FF2A6D"
+                                android:layout_marginEnd="@dimen/_10sdp" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="@dimen/_80sdp"
+                                android:layout_height="wrap_content"
+                                android:text="Gender :"
+                                android:textColor="#80FFFFFF"
+                                android:textSize="@dimen/_11ssp"
+                                android:fontFamily="@font/rethinksans_regular" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/txtGender"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:textColor="@color/white"
+                                android:textSize="@dimen/_12ssp"
+                                android:fontFamily="@font/rethinksans_medium" />
+                        </LinearLayout>
+
+                        <!-- Birth Date Row -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginBottom="@dimen/_8sdp">
+
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:layout_width="@dimen/_16sdp"
+                                android:layout_height="@dimen/_16sdp"
+                                android:src="@drawable/ic_calendar"
+                                app:tint="#FF2A6D"
+                                android:layout_marginEnd="@dimen/_10sdp" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="@dimen/_80sdp"
+                                android:layout_height="wrap_content"
+                                android:text="Birth Date :"
+                                android:textColor="#80FFFFFF"
+                                android:textSize="@dimen/_11ssp"
+                                android:fontFamily="@font/rethinksans_regular" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/txtDob"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:textColor="@color/white"
+                                android:textSize="@dimen/_12ssp"
+                                android:fontFamily="@font/rethinksans_medium" />
+                        </LinearLayout>
+
+                        <!-- Joining Date Row -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:layout_width="@dimen/_16sdp"
+                                android:layout_height="@dimen/_16sdp"
+                                android:src="@drawable/ic_calendar_add"
+                                app:tint="#FF2A6D"
+                                android:layout_marginEnd="@dimen/_8sdp" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="@dimen/_80sdp"
+                                android:layout_height="wrap_content"
+                                android:text="Joined :"
+                                android:textColor="#80FFFFFF"
+                                android:textSize="@dimen/_11ssp"
+                                android:fontFamily="@font/rethinksans_regular" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/txtJoiningDate"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:textColor="@color/white"
+                                android:textSize="@dimen/_12ssp"
+                                android:fontFamily="@font/rethinksans_medium" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- Action Buttons Pinned at Bottom -->
+        <LinearLayout
+            android:id="@+id/layoutActionButtons"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/_16sdp"
+            android:paddingVertical="@dimen/_6sdp"
+            android:background="#20FFFFFF"
+            android:gravity="center"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <!-- Done Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDoneScan"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_weight="1"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:text="Done"
+                android:textColor="@color/white"
+                app:strokeColor="#40FFFFFF"
+                app:cornerRadius="@dimen/_8sdp"
+                android:fontFamily="@font/rethinksans_medium"
+                android:textSize="@dimen/_10ssp" />
+
+            <!-- Continue Scan Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnContinueScan"
+                style="@style/Widget.Material3.Button"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_weight="1.8"
+                android:text="Continue Scan"
+                app:backgroundTint="#FF2A6D"
+                android:textColor="@color/white"
+                app:cornerRadius="@dimen/_8sdp"
+                android:fontFamily="@font/rethinksans_bold"
+                android:textSize="@dimen/_10ssp"
+                app:icon="@drawable/ic_scan"
+                app:iconTint="@color/white"
+                app:iconGravity="textStart" />
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

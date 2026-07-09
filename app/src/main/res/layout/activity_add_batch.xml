@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/app_bg"
+    tools:context=".AddBatchActivity">
+
+    <!-- Common Toolbar -->
+    <include
+        android:id="@+id/toolbarLayout"
+        layout="@layout/common_toolbar"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_42sdp"
+        android:background="@android:color/transparent"
+        android:elevation="0dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Scrollable Form Container -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nestedScrollView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scrollbars="none"
+        android:overScrollMode="never"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@id/toolbarLayout"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Tablet centering using ConstraintLayout + constraintWidth_max -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/_8sdp"
+            android:paddingBottom="@dimen/_20sdp">
+
+            <LinearLayout
+                android:id="@+id/formContent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/_16sdp"
+                android:gravity="center_horizontal"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <!-- Circle icon container -->
+                <FrameLayout
+                    android:layout_width="@dimen/_56sdp"
+                    android:layout_height="@dimen/_56sdp"
+                    android:background="@drawable/bg_circle"
+                    android:backgroundTint="@color/white"
+                    android:elevation="@dimen/_4sdp">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:layout_width="@dimen/_26sdp"
+                        android:layout_height="@dimen/_26sdp"
+                        android:src="@drawable/ic_calender_plush"
+                        app:tint="#D81B60"
+                        android:padding="@dimen/_4sdp"
+                        android:layout_gravity="center" />
+                </FrameLayout>
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Add New Batch"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_13ssp"
+                    android:fontFamily="@font/rethinksans_bold"
+                    android:layout_marginTop="@dimen/_6sdp" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Create a new batch for your garba class"
+                    android:textColor="#80FFFFFF"
+                    android:textSize="@dimen/_10ssp"
+                    android:fontFamily="@font/rethinksans_regular"
+                    android:layout_marginTop="@dimen/_2sdp" />
+
+                <!-- Form Card -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:background="@drawable/bg_glass_card_elevated"
+                    android:padding="@dimen/_14sdp">
+
+                    <!-- Batch Name Label -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Batch Name"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/_12ssp"
+                            android:fontFamily="@font/rethinksans_bold" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text=" *"
+                            android:textColor="#FF5757"
+                            android:textSize="@dimen/_12ssp"
+                            android:fontFamily="@font/rethinksans_bold" />
+                    </LinearLayout>
+
+                    <!-- Batch Name Input -->
+                    <LinearLayout
+                        android:id="@+id/inputContainerBatchName"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_38sdp"
+                        android:layout_marginTop="@dimen/_8sdp"
+                        android:background="@drawable/bg_glass_card"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="@dimen/_10sdp">
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:layout_width="@dimen/_18sdp"
+                            android:layout_height="@dimen/_18sdp"
+                            android:src="@drawable/ic_profile"
+                            app:tint="#80FFFFFF"
+                            android:layout_marginEnd="@dimen/_8sdp" />
+
+                        <androidx.appcompat.widget.AppCompatEditText
+                            android:id="@+id/edtBatchName"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@android:color/transparent"
+                            android:hint="Enter batch name"
+                            android:textColorHint="#50FFFFFF"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/_11ssp"
+                            android:fontFamily="@font/rethinksans_regular"
+                            android:singleLine="true"
+                            android:maxLength="50"
+                            android:imeOptions="actionNext" />
+                    </LinearLayout>
+
+                    <!-- Batch Name Error -->
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtErrorBatchName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text=""
+                        android:textColor="#FF5757"
+                        android:textSize="@dimen/_9ssp"
+                        android:fontFamily="@font/rethinksans_regular"
+                        android:layout_marginTop="@dimen/_4sdp"
+                        android:visibility="gone" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Example: Evening Batch, Night Batch, Advanced Batch"
+                        android:textColor="#60FFFFFF"
+                        android:textSize="@dimen/_9ssp"
+                        android:fontFamily="@font/rethinksans_regular"
+                        android:layout_marginTop="@dimen/_5sdp" />
+
+                    <!-- Divider -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_1sdp"
+                        android:background="#20FFFFFF"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_10sdp" />
+
+                    <!-- Batch Time Label -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Batch Time"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/_12ssp"
+                            android:fontFamily="@font/rethinksans_bold" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text=" *"
+                            android:textColor="#FF5757"
+                            android:textSize="@dimen/_12ssp"
+                            android:fontFamily="@font/rethinksans_bold" />
+                    </LinearLayout>
+
+                    <!-- Batch Time Dropdown -->
+                    <LinearLayout
+                        android:id="@+id/dropdownBatchTime"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_38sdp"
+                        android:layout_marginTop="@dimen/_8sdp"
+                        android:background="@drawable/bg_glass_card"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="@dimen/_10sdp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:layout_width="@dimen/_18sdp"
+                            android:layout_height="@dimen/_18sdp"
+                            android:src="@drawable/ic_clock"
+                            app:tint="#80FFFFFF"
+                            android:layout_marginEnd="@dimen/_8sdp" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/txtBatchTimeSelected"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Select batch time"
+                            android:textColor="#50FFFFFF"
+                            android:textSize="@dimen/_11ssp"
+                            android:fontFamily="@font/rethinksans_regular" />
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:layout_width="@dimen/_16sdp"
+                            android:layout_height="@dimen/_16sdp"
+                            android:src="@drawable/ic_dropdown"
+                            app:tint="#80FFFFFF" />
+                    </LinearLayout>
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Choose the time slot for this batch"
+                        android:textColor="#60FFFFFF"
+                        android:textSize="@dimen/_9ssp"
+                        android:fontFamily="@font/rethinksans_regular"
+                        android:layout_marginTop="@dimen/_5sdp" />
+
+                    <!-- Batch Time Error -->
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtErrorBatchTime"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text=""
+                        android:textColor="#FF5757"
+                        android:textSize="@dimen/_9ssp"
+                        android:fontFamily="@font/rethinksans_regular"
+                        android:layout_marginTop="@dimen/_2sdp"
+                        android:visibility="gone" />
+
+                </LinearLayout>
+
+                <!-- Available Time Slots Info Card -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="@dimen/_12sdp"
+                    android:background="@drawable/bg_info_card"
+                    android:padding="@dimen/_14sdp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="@dimen/_8sdp">
+
+                        <FrameLayout
+                            android:layout_width="@dimen/_20sdp"
+                            android:layout_height="@dimen/_20sdp"
+                            android:background="@drawable/bg_icon_circle_blue"
+                            android:layout_marginEnd="@dimen/_8sdp">
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="i"
+                                android:textColor="@color/white"
+                                android:textSize="@dimen/_10ssp"
+                                android:fontFamily="@font/rethinksans_bold"
+                                android:layout_gravity="center" />
+                        </FrameLayout>
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Available Batch Time Slots"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/_11ssp"
+                            android:fontFamily="@font/rethinksans_bold" />
+                    </LinearLayout>
+
+                    <androidx.appcompat.widget.AppCompatTextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="05:00 PM - 06:00 PM" android:textColor="#D0FFFFFF" android:textSize="@dimen/_11ssp" android:fontFamily="@font/rethinksans_regular" android:layout_marginBottom="@dimen/_4sdp" />
+                    <androidx.appcompat.widget.AppCompatTextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="06:00 PM - 07:00 PM" android:textColor="#D0FFFFFF" android:textSize="@dimen/_11ssp" android:fontFamily="@font/rethinksans_regular" android:layout_marginBottom="@dimen/_4sdp" />
+                    <androidx.appcompat.widget.AppCompatTextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="07:00 PM - 08:00 PM" android:textColor="#D0FFFFFF" android:textSize="@dimen/_11ssp" android:fontFamily="@font/rethinksans_regular" android:layout_marginBottom="@dimen/_4sdp" />
+                    <androidx.appcompat.widget.AppCompatTextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="08:00 PM - 09:00 PM" android:textColor="#D0FFFFFF" android:textSize="@dimen/_11ssp" android:fontFamily="@font/rethinksans_regular" android:layout_marginBottom="@dimen/_4sdp" />
+                    <androidx.appcompat.widget.AppCompatTextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="09:00 PM - 10:00 PM" android:textColor="#D0FFFFFF" android:textSize="@dimen/_11ssp" android:fontFamily="@font/rethinksans_regular" android:layout_marginBottom="@dimen/_4sdp" />
+                    <androidx.appcompat.widget.AppCompatTextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="10:00 PM - 11:00 PM" android:textColor="#D0FFFFFF" android:textSize="@dimen/_11ssp" android:fontFamily="@font/rethinksans_regular" />
+
+                </LinearLayout>
+
+                <!-- Save Batch Button -->
+                <LinearLayout
+                    android:id="@+id/btnSaveBatch"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_40sdp"
+                    android:background="@drawable/bg_action_button"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:layout_marginTop="@dimen/_16sdp"
+                    android:elevation="@dimen/_2sdp">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:layout_width="@dimen/_16sdp"
+                        android:layout_height="@dimen/_16sdp"
+                        android:src="@drawable/ic_save"
+                        app:tint="@color/white"
+                        android:layout_marginEnd="@dimen/_6sdp" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Save Batch"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/_12ssp"
+                        android:fontFamily="@font/rethinksans_bold" />
+                </LinearLayout>
+
+                <!-- Cancel Button -->
+                <LinearLayout
+                    android:id="@+id/btnCancel"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_40sdp"
+                    android:background="@drawable/bg_glass_card"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:layout_marginTop="@dimen/_10sdp">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Cancel"
+                        android:textColor="#B3FFFFFF"
+                        android:textSize="@dimen/_12ssp"
+                        android:fontFamily="@font/rethinksans_medium" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

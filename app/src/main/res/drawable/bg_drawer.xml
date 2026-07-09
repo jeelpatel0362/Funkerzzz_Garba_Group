@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- Deep semi-transparent dark purple matching the app's dark theme -->
+    <solid android:color="#F0100828" />
+</shape>

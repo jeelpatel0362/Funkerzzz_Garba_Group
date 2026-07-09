@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- Semi-transparent white to create the frost/glass effect on top of the dark colorful background -->
+    <solid android:color="#15FFFFFF" />
+    
+    <!-- Subtle semi-transparent white border to give a glass edge feel -->
+    <stroke
+        android:width="@dimen/_1sdp"
+        android:color="#25FFFFFF" />
+    
+    <!-- Premium rounded corners -->
+    <corners android:radius="@dimen/_12sdp" />
+</shape>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- Translucent premium dark surface for a glass-like feel -->
+    <solid android:color="#D90D0722" />
+    
+    <!-- Subtle semi-transparent white border to give a glass edge feel -->
+    <stroke
+        android:width="@dimen/_1sdp"
+        android:color="#20FFFFFF" />
+        
+    <!-- Rounded bottom corners (16dp/sdp) and flat top corners to blend with the status bar -->
+    <corners
+        android:bottomLeftRadius="@dimen/_16sdp"
+        android:bottomRightRadius="@dimen/_16sdp"
+        android:topLeftRadius="0dp"
+        android:topRightRadius="0dp" />
+</shape>

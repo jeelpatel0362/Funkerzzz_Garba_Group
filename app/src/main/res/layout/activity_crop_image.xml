@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_crop_image.xml
+    Compact circular-crop screen — all dims via sdp/ssp matching the app's
+    established scale (same as dialog_delete_confirm, activity_add_student, etc.)
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cropRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#0D0D1A">
+
+    <!-- ── Top Bar ──────────────────────────────────────────────────────────── -->
+    <LinearLayout
+        android:id="@+id/cropTopBar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_38sdp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/_8sdp"
+        android:paddingEnd="@dimen/_8sdp"
+        android:background="#12121F"
+        android:elevation="@dimen/_2sdp">
+
+        <!-- Cancel -->
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/btnCropCancel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cancel"
+            android:textColor="#AAAACC"
+            android:textSize="@dimen/_10ssp"
+            android:fontFamily="@font/rethinksans_medium"
+            android:paddingStart="@dimen/_6sdp"
+            android:paddingEnd="@dimen/_6sdp"
+            android:paddingTop="@dimen/_4sdp"
+            android:paddingBottom="@dimen/_4sdp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless" />
+
+        <!-- Title -->
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/txtCropTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Crop Photo"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_11ssp"
+            android:fontFamily="@font/rethinksans_bold"
+            android:gravity="center"
+            android:singleLine="true" />
+
+        <!-- Done -->
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/btnCropDoneTop"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Done"
+            android:textColor="#FF2A6D"
+            android:textSize="@dimen/_10ssp"
+            android:fontFamily="@font/rethinksans_bold"
+            android:paddingStart="@dimen/_6sdp"
+            android:paddingEnd="@dimen/_6sdp"
+            android:paddingTop="@dimen/_4sdp"
+            android:paddingBottom="@dimen/_4sdp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless" />
+
+    </LinearLayout>
+
+    <!-- Thin divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#1AFFFFFF" />
+
+    <!-- ── Crop View host (fills all remaining space) ────────────────────────── -->
+    <FrameLayout
+        android:id="@+id/cropViewContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#0D0D1A" />
+
+    <!-- Thin divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#1AFFFFFF" />
+
+    <!-- ── Bottom Bar ─────────────────────────────────────────────────────────── -->
+    <LinearLayout
+        android:id="@+id/cropBottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="#12121F"
+        android:paddingStart="@dimen/_16sdp"
+        android:paddingEnd="@dimen/_16sdp"
+        android:paddingTop="@dimen/_8sdp"
+        android:paddingBottom="@dimen/_12sdp">
+
+        <!-- Hint -->
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/txtCropHint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Pinch to zoom  ·  Drag to reposition"
+            android:textColor="#55FFFFFF"
+            android:textSize="@dimen/_8ssp"
+            android:fontFamily="@font/rethinksans_regular"
+            android:gravity="center"
+            android:layout_marginBottom="@dimen/_8sdp" />
+
+        <!-- Use Photo button — same height as dialog buttons (_32sdp) -->
+        <LinearLayout
+            android:id="@+id/btnCropDoneLarge"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_34sdp"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="@drawable/bg_action_button">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:layout_width="@dimen/_14sdp"
+                android:layout_height="@dimen/_14sdp"
+                android:src="@drawable/ic_check"
+                app:tint="@color/white"
+                android:layout_marginEnd="@dimen/_6sdp" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Use Photo"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_11ssp"
+                android:fontFamily="@font/rethinksans_bold" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

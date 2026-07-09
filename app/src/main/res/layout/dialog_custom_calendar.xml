@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardBackgroundColor="#2D2A45"
+    app:cardCornerRadius="@dimen/_12sdp"
+    app:strokeColor="#15FFFFFF"
+    app:strokeWidth="1dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/_12sdp">
+
+        <!-- Title of Picker -->
+        <TextView
+            android:id="@+id/txtDialogTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/rethinksans_bold"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_15ssp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Select Date" />
+
+        <!-- Month Navigation Header -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/monthHeaderLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp"
+            app:layout_constraintTop_toBottomOf="@id/txtDialogTitle">
+
+            <ImageButton
+                android:id="@+id/btnPrevMonth"
+                android:layout_width="@dimen/_32sdp"
+                android:layout_height="@dimen/_32sdp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Previous Month"
+                android:src="@drawable/ic_chevron_left"
+                app:layout_constraintBottom_toTopOf="@id/dayOfWeekLayout"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/white" />
+
+            <LinearLayout
+                android:id="@+id/layoutMonthYearClickable"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackground"
+                android:paddingHorizontal="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_4sdp"
+                app:layout_constraintBottom_toTopOf="@id/dayOfWeekLayout"
+                app:layout_constraintEnd_toStartOf="@id/btnNextMonth"
+                app:layout_constraintStart_toEndOf="@id/btnPrevMonth"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <TextView
+                    android:id="@+id/txtMonthYear"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/rethinksans_bold"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_13ssp"
+                    tools:text="October 2026" />
+
+                <ImageView
+                    android:layout_width="@dimen/_22sdp"
+                    android:layout_height="@dimen/_22sdp"
+                    android:layout_marginStart="@dimen/_4sdp"
+                    android:src="@drawable/ic_dropdown"
+                    app:tint="@color/white" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/btnNextMonth"
+                android:layout_width="@dimen/_32sdp"
+                android:layout_height="@dimen/_32sdp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Next Month"
+                android:src="@drawable/ic_chevron_right"
+                app:layout_constraintBottom_toTopOf="@id/dayOfWeekLayout"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/white" />
+
+            <!-- Day of Week Labels -->
+            <LinearLayout
+                android:id="@+id/dayOfWeekLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:orientation="horizontal"
+                android:weightSum="7"
+                app:layout_constraintTop_toBottomOf="@id/btnPrevMonth">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Mo"
+                    android:textColor="#B3FFFFFF"
+                    android:textSize="@dimen/_10ssp"
+                    android:fontFamily="@font/rethinksans_medium" />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Tu"
+                    android:textColor="#B3FFFFFF"
+                    android:textSize="@dimen/_10ssp"
+                    android:fontFamily="@font/rethinksans_medium" />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="We"
+                    android:textColor="#B3FFFFFF"
+                    android:textSize="@dimen/_10ssp"
+                    android:fontFamily="@font/rethinksans_medium" />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Th"
+                    android:textColor="#B3FFFFFF"
+                    android:textSize="@dimen/_10ssp"
+                    android:fontFamily="@font/rethinksans_medium" />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Fr"
+                    android:textColor="#B3FFFFFF"
+                    android:textSize="@dimen/_10ssp"
+                    android:fontFamily="@font/rethinksans_medium" />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Sa"
+                    android:textColor="#B3FFFFFF"
+                    android:textSize="@dimen/_10ssp"
+                    android:fontFamily="@font/rethinksans_medium" />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Su"
+                    android:textColor="#B3FFFFFF"
+                    android:textSize="@dimen/_10ssp"
+                    android:fontFamily="@font/rethinksans_medium" />
+            </LinearLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Calendar View -->
+        <com.kizitonwose.calendar.view.CalendarView
+            android:id="@+id/calendarView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_6sdp"
+            app:cv_dayViewResource="@layout/calendar_day_layout"
+            app:layout_constraintTop_toBottomOf="@id/monthHeaderLayout" />
+
+        <!-- Confirm / Cancel Buttons -->
+        <LinearLayout
+            android:id="@+id/buttonsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:orientation="horizontal"
+            android:gravity="end"
+            app:layout_constraintTop_toBottomOf="@id/calendarView">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCancel"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_36sdp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:text="Cancel"
+                android:textColor="#B3FFFFFF"
+                android:textSize="@dimen/_11ssp"
+                android:fontFamily="@font/rethinksans_medium" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnConfirm"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_36sdp"
+                android:text="Confirm"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_11ssp"
+                app:backgroundTint="#FF2A6D"
+                app:cornerRadius="@dimen/_6sdp"
+                android:fontFamily="@font/rethinksans_bold" />
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

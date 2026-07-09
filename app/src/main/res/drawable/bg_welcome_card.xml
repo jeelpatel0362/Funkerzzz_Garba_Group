@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- Deeper glass with warm tint for premium feel -->
+    <solid android:color="#30FFD54F" />
+
+    <!-- Warm golden border for the welcome section -->
+    <stroke
+        android:width="@dimen/_1sdp"
+        android:color="#40FFD54F" />
+
+    <!-- Premium rounded corners -->
+    <corners android:radius="@dimen/_16sdp" />
+</shape>

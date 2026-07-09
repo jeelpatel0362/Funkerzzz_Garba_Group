@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- Dark translucent background representing glassmorphic bottom bar -->
+    <solid android:color="#E0060B21" />
+    
+    <!-- Top corners rounded for a modern design -->
+    <corners
+        android:topLeftRadius="@dimen/_16sdp"
+        android:topRightRadius="@dimen/_16sdp" />
+</shape>

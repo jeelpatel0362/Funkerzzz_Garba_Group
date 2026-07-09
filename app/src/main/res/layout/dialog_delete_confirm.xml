@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="@dimen/_16sdp"
+    app:cardBackgroundColor="#2D2A45"
+    app:strokeColor="#15FFFFFF"
+    app:strokeWidth="1dp"
+    app:cardElevation="@dimen/_8sdp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/_14sdp">
+
+        <!-- Scrollable Content Area (Icon, Title, Message, Progress) -->
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/dialogContentScrollView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constrainedHeight="true"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/buttonsContainer"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:fillViewport="true"
+            android:overScrollMode="never">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal">
+
+                <!-- Red Warning/Trash Icon in a subtle circle -->
+                <FrameLayout
+                    android:id="@+id/dialogIconContainer"
+                    android:layout_width="@dimen/_40sdp"
+                    android:layout_height="@dimen/_40sdp"
+                    android:background="@drawable/bg_circle_translucent_red"
+                    android:layout_marginBottom="@dimen/_8sdp">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/dialogIcon"
+                        android:layout_width="@dimen/_18sdp"
+                        android:layout_height="@dimen/_18sdp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_delete"
+                        app:tint="#FF3B30" />
+                </FrameLayout>
+
+                <!-- Dialog Title -->
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/dialogTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Delete Confirmation"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_13ssp"
+                    android:fontFamily="@font/rethinksans_bold"
+                    android:textAlignment="center" />
+
+                <!-- Dialog Message -->
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/dialogMessage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:text="Are you sure you want to delete this item? This action cannot be undone."
+                    android:textColor="#B3FFFFFF"
+                    android:textSize="@dimen/_10ssp"
+                    android:fontFamily="@font/rethinksans_medium"
+                    android:textAlignment="center"
+                    android:lineSpacingMultiplier="1.15" />
+
+                <!-- Loading Spinner for long deletes -->
+                <ProgressBar
+                    android:id="@+id/dialogProgressBar"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:layout_marginBottom="@dimen/_2sdp"
+                    android:indeterminate="true"
+                    android:indeterminateTint="#FF3B30"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- Button Actions -->
+        <LinearLayout
+            android:id="@+id/buttonsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:gravity="center"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/dialogContentScrollView"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <!-- Secondary: Cancel Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCancel"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_32sdp"
+                android:layout_weight="1"
+                android:layout_marginEnd="@dimen/_6sdp"
+                android:text="Cancel"
+                android:textColor="@color/white"
+                app:strokeColor="#40FFFFFF"
+                app:cornerRadius="@dimen/_8sdp"
+                android:fontFamily="@font/rethinksans_medium"
+                android:textSize="@dimen/_10ssp" />
+
+            <!-- Primary Action: Delete Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDelete"
+                style="@style/Widget.Material3.Button"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_32sdp"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/_6sdp"
+                android:text="Delete"
+                app:backgroundTint="#FF3B30"
+                android:textColor="@color/white"
+                app:cornerRadius="@dimen/_8sdp"
+                android:fontFamily="@font/rethinksans_bold"
+                android:textSize="@dimen/_10ssp" />
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

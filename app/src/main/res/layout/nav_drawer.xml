@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Navigation Drawer panel — compact Material 3 style, slides in from the left -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="@dimen/_240sdp"
+    android:layout_height="match_parent"
+    android:layout_gravity="start"
+    android:orientation="vertical"
+    android:background="@drawable/bg_drawer"
+    android:fitsSystemWindows="true">
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- Compact Profile Header                          -->
+    <!-- ══════════════════════════════════════════════ -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/_16sdp"
+        android:paddingEnd="@dimen/_12sdp"
+        android:paddingTop="@dimen/_20sdp"
+        android:paddingBottom="@dimen/_16sdp">
+
+        <!-- App Logo (small) -->
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="@dimen/_40sdp"
+            android:layout_height="@dimen/_40sdp"
+            android:src="@drawable/app_logo"
+            android:adjustViewBounds="true" />
+
+        <!-- User Name + Email stacked -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginStart="@dimen/_12sdp">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/drawerUserName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Admin"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_12ssp"
+                android:fontFamily="@font/rethinksans_bold"
+                android:maxLines="1"
+                android:ellipsize="end" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/drawerUserEmail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="#80FFFFFF"
+                android:textSize="@dimen/_8ssp"
+                android:fontFamily="@font/rethinksans_regular"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:layout_marginTop="@dimen/_2sdp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Header divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#15FFFFFF"
+        android:layout_marginHorizontal="@dimen/_16sdp"
+        android:layout_marginBottom="@dimen/_8sdp" />
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- Scrollable Nav Items                            -->
+    <!-- ══════════════════════════════════════════════ -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:paddingTop="@dimen/_4sdp"
+            android:paddingBottom="@dimen/_8sdp">
+
+            <!-- ─── Group: NAVIGATION ─── -->
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="NAVIGATION"
+                android:textColor="#35FFFFFF"
+                android:textSize="@dimen/_7ssp"
+                android:fontFamily="@font/rethinksans_bold"
+                android:letterSpacing="0.14"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:layout_marginBottom="@dimen/_4sdp"
+                android:layout_marginTop="@dimen/_4sdp" />
+
+            <!-- Dashboard Item -->
+            <LinearLayout
+                android:id="@+id/drawerItemDashboard"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_42sdp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="@dimen/_10sdp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:layout_marginBottom="@dimen/_2sdp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/iconDrawerDashboard"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:src="@drawable/ic_home"
+                    app:tint="#80FFFFFF"
+                    android:layout_marginEnd="@dimen/_14sdp" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/labelDrawerDashboard"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Dashboard"
+                    android:textColor="#80FFFFFF"
+                    android:textSize="@dimen/_12ssp"
+                    android:fontFamily="@font/rethinksans_medium" />
+
+                <View
+                    android:id="@+id/dotDrawerDashboard"
+                    android:layout_width="@dimen/_5sdp"
+                    android:layout_height="@dimen/_5sdp"
+                    android:background="@drawable/bg_circle"
+                    android:backgroundTint="#FF2A6D"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+
+            <!-- Students Item -->
+            <LinearLayout
+                android:id="@+id/drawerItemStudents"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_42sdp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="@dimen/_10sdp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:layout_marginBottom="@dimen/_2sdp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/iconDrawerStudents"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:src="@drawable/ic_students"
+                    app:tint="#80FFFFFF"
+                    android:layout_marginEnd="@dimen/_14sdp" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/labelDrawerStudents"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Students"
+                    android:textColor="#80FFFFFF"
+                    android:textSize="@dimen/_12ssp"
+                    android:fontFamily="@font/rethinksans_medium" />
+
+                <View
+                    android:id="@+id/dotDrawerStudents"
+                    android:layout_width="@dimen/_5sdp"
+                    android:layout_height="@dimen/_5sdp"
+                    android:background="@drawable/bg_circle"
+                    android:backgroundTint="#FF2A6D"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+
+            <!-- Batches Item -->
+            <LinearLayout
+                android:id="@+id/drawerItemBatches"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_42sdp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="@dimen/_10sdp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:layout_marginBottom="@dimen/_2sdp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/iconDrawerBatches"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:src="@drawable/ic_batches"
+                    app:tint="#80FFFFFF"
+                    android:layout_marginEnd="@dimen/_14sdp" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/labelDrawerBatches"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Batches"
+                    android:textColor="#80FFFFFF"
+                    android:textSize="@dimen/_12ssp"
+                    android:fontFamily="@font/rethinksans_medium" />
+
+                <View
+                    android:id="@+id/dotDrawerBatches"
+                    android:layout_width="@dimen/_5sdp"
+                    android:layout_height="@dimen/_5sdp"
+                    android:background="@drawable/bg_circle"
+                    android:backgroundTint="#FF2A6D"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+
+            <!-- Separator -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#10FFFFFF"
+                android:layout_marginHorizontal="@dimen/_8sdp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:layout_marginBottom="@dimen/_8sdp" />
+
+            <!-- ─── Group: TOOLS ─── -->
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="TOOLS"
+                android:textColor="#35FFFFFF"
+                android:textSize="@dimen/_7ssp"
+                android:fontFamily="@font/rethinksans_bold"
+                android:letterSpacing="0.14"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:layout_marginBottom="@dimen/_4sdp" />
+            <!-- Export Item -->
+            <LinearLayout
+                android:id="@+id/drawerItemExport"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_42sdp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="@dimen/_10sdp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:layout_marginBottom="@dimen/_2sdp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/iconDrawerExport"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:src="@drawable/ic_export"
+                    app:tint="#80FFFFFF"
+                    android:layout_marginEnd="@dimen/_14sdp" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/labelDrawerExport"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Export Data"
+                    android:textColor="#80FFFFFF"
+                    android:textSize="@dimen/_12ssp"
+                    android:fontFamily="@font/rethinksans_medium" />
+
+                <View
+                    android:id="@+id/dotDrawerExport"
+                    android:layout_width="@dimen/_5sdp"
+                    android:layout_height="@dimen/_5sdp"
+                    android:background="@drawable/bg_circle"
+                    android:backgroundTint="#FF2A6D"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- Pinned Bottom: Format & Logout                 -->
+    <!-- ══════════════════════════════════════════════ -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#15FFFFFF"
+        android:layout_marginHorizontal="@dimen/_16sdp" />
+
+    <LinearLayout
+        android:id="@+id/drawerItemFormat"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_52sdp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="@dimen/_18sdp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/iconDrawerFormat"
+            android:layout_width="@dimen/_18sdp"
+            android:layout_height="@dimen/_18sdp"
+            android:src="@drawable/ic_delete"
+            app:tint="#FF3B30"
+            android:layout_marginEnd="@dimen/_14sdp" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/labelDrawerFormat"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Format All Data"
+            android:textColor="#FF3B30"
+            android:textSize="@dimen/_12ssp"
+            android:fontFamily="@font/rethinksans_semibold" />
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#10FFFFFF"
+        android:layout_marginHorizontal="@dimen/_16sdp" />
+
+
+    <LinearLayout
+        android:id="@+id/drawerItemLogout"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_52sdp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="@dimen/_18sdp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/iconDrawerLogout"
+            android:layout_width="@dimen/_18sdp"
+            android:layout_height="@dimen/_18sdp"
+            android:src="@drawable/ic_logout"
+            app:tint="#FF6B8A"
+            android:layout_marginEnd="@dimen/_14sdp" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/labelDrawerLogout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Logout"
+            android:textColor="#FF6B8A"
+            android:textSize="@dimen/_12ssp"
+            android:fontFamily="@font/rethinksans_semibold" />
+
+    </LinearLayout>
+
+</LinearLayout>

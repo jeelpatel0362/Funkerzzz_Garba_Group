@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/app_bg"
+    tools:context=".OtpVerificationActivity">
+
+    <!-- Common Toolbar -->
+    <include
+        android:id="@+id/toolbarLayout"
+        layout="@layout/common_toolbar"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_42sdp"
+        android:background="@android:color/transparent"
+        android:elevation="0dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Scrollable Form Container -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nestedScrollView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scrollbars="none"
+        android:overScrollMode="never"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        app:layout_constraintTop_toBottomOf="@id/toolbarLayout"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/_24sdp"
+            android:paddingBottom="@dimen/_32sdp">
+
+            <!-- Tablet Centering Guidelines -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideLeft"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.05" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideRight"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.95" />
+
+            <!-- OTP Verification Content Container -->
+            <LinearLayout
+                android:id="@+id/otpContent"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                app:layout_constraintWidth_max="420dp"
+                app:layout_constraintStart_toStartOf="@id/guideLeft"
+                app:layout_constraintEnd_toEndOf="@id/guideRight"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <!-- Icon Container -->
+                <FrameLayout
+                    android:layout_width="@dimen/_56sdp"
+                    android:layout_height="@dimen/_56sdp"
+                    android:background="@drawable/bg_circle"
+                    android:backgroundTint="#2D2A45"
+                    android:elevation="@dimen/_4sdp"
+                    android:layout_marginBottom="@dimen/_16sdp">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:layout_width="@dimen/_24sdp"
+                        android:layout_height="@dimen/_24sdp"
+                        android:src="@drawable/ic_mail"
+                        app:tint="#FF2A6D"
+                        android:layout_gravity="center" />
+                </FrameLayout>
+
+                <!-- Header Title -->
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Verify OTP"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_18ssp"
+                    android:fontFamily="@font/rethinksans_bold"
+                    android:layout_marginBottom="@dimen/_2sdp" />
+
+                <!-- Subtitle showing recipient email -->
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/txtOtpSubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Enter the 4-digit code sent to your email address"
+                    android:textColor="#B3FFFFFF"
+                    android:textSize="@dimen/_10ssp"
+                    android:fontFamily="@font/rethinksans_medium"
+                    android:layout_marginBottom="@dimen/_20sdp"
+                    android:gravity="center_horizontal" />
+
+                <!-- Form Card -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_glass_card_elevated"
+                    android:padding="@dimen/_18sdp"
+                    android:gravity="center_horizontal">
+
+                    <!-- OTP Code Input Row -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:layout_marginBottom="@dimen/_14sdp">
+
+                        <!-- Digit 1 -->
+                        <androidx.appcompat.widget.AppCompatEditText
+                            android:id="@+id/edtDigit1"
+                            android:layout_width="@dimen/_38sdp"
+                            android:layout_height="@dimen/_38sdp"
+                            android:background="@drawable/bg_glass_card"
+                            android:gravity="center"
+                            android:inputType="number"
+                            android:maxLength="1"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/_14ssp"
+                            android:fontFamily="@font/rethinksans_bold"
+                            android:layout_marginHorizontal="@dimen/_4sdp"
+                            android:nextFocusForward="@id/edtDigit2" />
+
+                        <!-- Digit 2 -->
+                        <androidx.appcompat.widget.AppCompatEditText
+                            android:id="@+id/edtDigit2"
+                            android:layout_width="@dimen/_38sdp"
+                            android:layout_height="@dimen/_38sdp"
+                            android:background="@drawable/bg_glass_card"
+                            android:gravity="center"
+                            android:inputType="number"
+                            android:maxLength="1"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/_14ssp"
+                            android:fontFamily="@font/rethinksans_bold"
+                            android:layout_marginHorizontal="@dimen/_4sdp"
+                            android:nextFocusForward="@id/edtDigit3" />
+
+                        <!-- Digit 3 -->
+                        <androidx.appcompat.widget.AppCompatEditText
+                            android:id="@+id/edtDigit3"
+                            android:layout_width="@dimen/_38sdp"
+                            android:layout_height="@dimen/_38sdp"
+                            android:background="@drawable/bg_glass_card"
+                            android:gravity="center"
+                            android:inputType="number"
+                            android:maxLength="1"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/_14ssp"
+                            android:fontFamily="@font/rethinksans_bold"
+                            android:layout_marginHorizontal="@dimen/_4sdp"
+                            android:nextFocusForward="@id/edtDigit4" />
+
+                        <!-- Digit 4 -->
+                        <androidx.appcompat.widget.AppCompatEditText
+                            android:id="@+id/edtDigit4"
+                            android:layout_width="@dimen/_38sdp"
+                            android:layout_height="@dimen/_38sdp"
+                            android:background="@drawable/bg_glass_card"
+                            android:gravity="center"
+                            android:inputType="number"
+                            android:maxLength="1"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/_14ssp"
+                            android:fontFamily="@font/rethinksans_bold"
+                            android:layout_marginHorizontal="@dimen/_4sdp" />
+
+                    </LinearLayout>
+
+                    <!-- Resend OTP Timer & Option -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/txtTimerLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Didn't receive code? "
+                            android:textColor="#80FFFFFF"
+                            android:textSize="@dimen/_10ssp"
+                            android:fontFamily="@font/rethinksans_regular" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/btnResendOtp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Resend in 30s"
+                            android:textColor="#FF2A6D"
+                            android:textSize="@dimen/_10ssp"
+                            android:fontFamily="@font/rethinksans_bold"
+                            android:clickable="false"
+                            android:focusable="false" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- Verify Button -->
+                <RelativeLayout
+                    android:id="@+id/btnVerifyOtp"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_40sdp"
+                    android:background="@drawable/bg_action_button"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:layout_marginTop="@dimen/_18sdp"
+                    android:elevation="@dimen/_2sdp">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtVerifyBtnText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerInParent="true"
+                        android:text="Verify &amp; Proceed"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/_12ssp"
+                        android:fontFamily="@font/rethinksans_bold" />
+
+                    <ProgressBar
+                        android:id="@+id/verifyProgress"
+                        android:layout_width="@dimen/_20sdp"
+                        android:layout_height="@dimen/_20sdp"
+                        android:layout_centerInParent="true"
+                        android:visibility="gone"
+                        android:indeterminate="true"
+                        android:indeterminateTint="@color/white" />
+                </RelativeLayout>
+
+                <!-- Back to Login Navigation Link -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="@dimen/_20sdp"
+                    android:gravity="center">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtBackToLoginLink"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Back to Login"
+                        android:textColor="#FF2A6D"
+                        android:textSize="@dimen/_11ssp"
+                        android:fontFamily="@font/rethinksans_bold"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="true" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
